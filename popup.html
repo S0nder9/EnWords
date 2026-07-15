@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      body {
+        font-family:
+          system-ui,
+          -apple-system,
+          sans-serif;
+        width: 240px;
+        padding: 16px;
+        margin: 0;
+        color: #1a1a1a;
+      }
+      h1 {
+        font-size: 14px;
+        margin: 0 0 12px;
+        font-weight: 600;
+      }
+      .stat-row {
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+        margin-bottom: 2px;
+      }
+      .percent {
+        font-size: 32px;
+        font-weight: 700;
+        line-height: 1;
+      }
+      .day {
+        font-size: 13px;
+        color: #666;
+      }
+      .sub-label {
+        font-size: 12px;
+        color: #888;
+        margin-bottom: 16px;
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 0;
+        border-top: 1px solid #eee;
+      }
+      .row-label {
+        font-size: 13px;
+      }
+      .switch {
+        position: relative;
+        display: inline-block;
+        width: 36px;
+        height: 20px;
+        flex-shrink: 0;
+      }
+      .switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+      }
+      .slider {
+        position: absolute;
+        cursor: pointer;
+        inset: 0;
+        background-color: #ccc;
+        transition: 0.15s;
+        border-radius: 20px;
+      }
+      .slider:before {
+        position: absolute;
+        content: "";
+        height: 16px;
+        width: 16px;
+        left: 2px;
+        bottom: 2px;
+        background-color: white;
+        transition: 0.15s;
+        border-radius: 50%;
+      }
+      input:checked + .slider {
+        background-color: #2563eb;
+      }
+      input:checked + .slider:before {
+        transform: translateX(16px);
+      }
+
+      button.reset {
+        width: 100%;
+        margin-top: 12px;
+        padding: 8px;
+        font-size: 12px;
+        border: 1px solid #ddd;
+        background: #fafafa;
+        border-radius: 6px;
+        cursor: pointer;
+        color: #444;
+      }
+      button.reset:hover {
+        background: #f0f0f0;
+      }
+      .status {
+        font-size: 11px;
+        color: #999;
+        margin-top: 8px;
+        min-height: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Learn English Words</h1>
+
+    <div class="stat-row">
+      <span class="percent" id="percent">—</span>
+      <span class="day" id="dayLabel">день —</span>
+    </div>
+    <div class="sub-label">слов на странице заменяется английскими</div>
+
+    <div class="row">
+      <span class="row-label">Включено</span>
+      <label class="switch">
+        <input type="checkbox" id="enabledToggle" />
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <div class="row">
+      <span class="row-label">Ручной процент</span>
+      <label class="switch">
+        <input type="checkbox" id="manualToggle" />
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <div
+      class="row"
+      id="manualRow"
+      style="flex-direction: column; align-items: stretch; gap: 6px"
+    >
+      <div style="display: flex; justify-content: space-between">
+        <span class="row-label" style="color: #888">Процент слов</span>
+        <span class="row-label" id="manualValue">1%</span>
+      </div>
+      <input
+        type="range"
+        id="manualSlider"
+        min="1"
+        max="100"
+        value="1"
+        style="width: 100%"
+      />
+    </div>
+
+    <button class="reset" id="resetBtn">
+      Сбросить прогресс (начать с дня 1)
+    </button>
+    <div class="status" id="status"></div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
